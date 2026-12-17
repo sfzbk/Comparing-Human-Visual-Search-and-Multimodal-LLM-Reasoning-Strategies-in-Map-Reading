@@ -2,6 +2,7 @@
 import pandas as pd
 import ast
 import scipy.stats as stats
+from tools.data_loader import load_all_code
 
 # ============= Utilities =============
 def get_metrics(group):
@@ -83,7 +84,7 @@ def compute_spss(input_data):
     return df_spss
 
 if __name__ == '__main__':
-    all_code = pd.read_csv('data/all_code.csv')
+    all_code = load_all_code()
 
     # Combine trajectories for each respondent/task/run
     all_traj = compute_traj(all_code)

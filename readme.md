@@ -46,10 +46,11 @@ For example, `1auto_read.py` should be run before `2data_process.py`. The script
 
 ---
 
-| File path                     | Description                                                                 |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| `./data/all_code.csv`         | Grid AOIs and semantic codes of all LLMs and participants during map tasks. |
-| `./data/filtered_metrics.csv` | Raw eye-tracking data collected from participants.                          |
+| File path                     | Description                                                        |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `./data/human_code.csv`       | Grid AOIs and semantic codes of all LLMs during map tasks.         |
+| `./data/mllm_code.csv`        | Grid AOIs and semantic codes of all participants during map tasks. |
+| `./data/filtered_metrics.csv` | Raw eye-tracking data collected from participants.                 |
 
 ## Outputs
 
@@ -58,7 +59,7 @@ For example, `1auto_read.py` should be run before `2data_process.py`. The script
 | Script             | Output paths                                                                                                                                                                                                                                                                     | Description                                           |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `1auto_read.py`    | `./test_result/*.xlsx`                                                                                                                                                                                                                                                           | Received answers from LLMs.                           |
-| `2data_process.py` | `./output/all_report.csv`, `./output/all_traj.csv`, `./output/report_spss.csv`, `./output/report_spss/*.csv`                                                                                                                                                                     | Statistical data for visualization or analysis.       |
+| `2data_process.py` | `./output/all_code.csv`,`./output/all_report.csv`, `./output/all_traj.csv`, `./output/report_spss.csv`, `./output/report_spss/*.csv`                                                                                                                                             | Statistical data for visualization or analysis.       |
 | `3draw.py`         | `./output/pics/*.png`, `./output/pics/heatmap/by_respondent/*.png`, `./output/pics/heatmap/by_respondent_correctness/*.png`, `./output/pics/heatmap/by_respondent_task/*.png`, `./output/pics/heatmap/by_respondent_tasktype1/*.png`, `./output/pics/heatmap/by_tasktype1/*.png` | Visualization graphics.                               |
 | `3traj_compare.py` | `./output/traj_compare.csv`, `./output/traj_compare_ai.csv`, `./output/traj_compare_human.csv`                                                                                                                                                                                   | Trajectory comparie results.                          |
 | `4tst.ipynb`       | `./output/local_pattern.csv`, `./output/for_spss/pattern/*.csv`, `./output/for_spss/semantic/*.csv`, `./output/for_spss/semantic_0/*.csv`, `./output/for_spss/semantic_1/*.csv`, `./output/transfer_matrix/pattern/*.png`, `./output/transfer_matrix/semantic/*.png`             | Local pattern data, and other visualization graphics. |

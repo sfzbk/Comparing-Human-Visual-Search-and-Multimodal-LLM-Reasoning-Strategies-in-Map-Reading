@@ -3,6 +3,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
+from tools.data_loader import load_all_code
 
 # Parameters manually transcribed from the report PDF
 config = {
@@ -74,8 +75,8 @@ def draw_violin():
 
     data = pd.read_csv('output/report_spss.csv')
     # Rename models to shorter names
-    rename_dict = {'human':'human','gemini-3-pro':'gemini','glm-4.6v':'glm','gpt-5':'gpt',
-                         'hunyuan-t1-vision-20250916':'hunyuan','qwen3-vl-8b-thinking':'qwen'}
+    rename_dict = {'human':'human','gemini':'gemini','glm':'glm','gpt':'gpt',
+                         'hunyuan':'hunyuan','qwen':'qwen'}
     data['Respondent'] = data['Respondent'].map(rename_dict)
 
     for x in ['CodeLen','UniqueTypes']:
@@ -109,8 +110,8 @@ def draw_bar():
 
     data = pd.read_csv('output/report_spss.csv')
     # Rename models to shorter names
-    rename_dict = {'human':'human','gemini-3-pro':'gemini','glm-4.6v':'glm','gpt-5':'gpt',
-                         'hunyuan-t1-vision-20250916':'hunyuan','qwen3-vl-8b-thinking':'qwen'}
+    rename_dict = {'human':'human','gemini':'gemini','glm':'glm','gpt':'gpt',
+                         'hunyuan':'hunyuan','qwen':'qwen'}
     data['Respondent'] = data['Respondent'].map(rename_dict)
 
     x = 'IsCorrect'
@@ -213,10 +214,10 @@ def draw_heatmap(by='respondent'):
         print(f'【INFO】output/pics/heatmap/by_{by}/{note}_{respondent}.png saved.')
 
 
-    data = pd.read_csv('data/all_code.csv')
+    data = load_all_code()
     # Rename models to shorter names
-    rename_dict = {'human':'human','gemini-3-pro':'gemini','glm-4.6v':'glm','gpt-5':'gpt',
-                         'hunyuan-t1-vision-20250916':'hunyuan','qwen3-vl-8b-thinking':'qwen'}
+    rename_dict = {'human':'human','gemini':'gemini','glm':'glm','gpt':'gpt',
+                         'hunyuan':'hunyuan','qwen':'qwen'}
     data['Respondent'] = data['Respondent'].map(rename_dict)
 
     data['Y'] = data['GridAoi'].str[0]
